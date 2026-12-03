@@ -1,0 +1,40 @@
+{
+  "footnote": "Browserless: this repository, SFO region, 2026-11-30, 2 passes over 100 sites; failed attempts rerun with emulationOs=windows. Other providers: Browser Use's published 2-pass results, 2026-09-25.",
+  "rows": [
+    {
+      "label": "Browserless",
+      "score": 94.5,
+      "browserless": true
+    },
+    {
+      "label": "Browser Use Cloud",
+      "score": 90.5,
+      "browserless": false
+    },
+    {
+      "label": "Anchor",
+      "score": 82.0,
+      "browserless": false
+    },
+    {
+      "label": "Kernel",
+      "score": 80.5,
+      "browserless": false
+    },
+    {
+      "label": "Browserbase",
+      "score": 78.5,
+      "browserless": false
+    },
+    {
+      "label": "Steel",
+      "score": 74.5,
+      "browserless": false
+    },
+    {
+      "label": "Hyperbrowser",
+      "score": 73.5,
+      "browserless": false
+    }
+  ]
+}

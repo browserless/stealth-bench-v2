@@ -1,0 +1,21 @@
+name: Test
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - name: Fetch upstream and apply the Browserless changes
+        run: ./setup.sh
+      - name: Upstream Stealth V2 tests on the patched code
+        working-directory: upstream
+        run: uv run --python 3.12 --with cryptography==50.0.0 --with python-dotenv==1.2.2 --with openai==2.53.0 --with httpx==0.28.1 --with playwright==1.63.0 python -m unittest tests.test_stealth_v2
+      - run: uvx ruff@0.12.0 check --isolated overlay scripts upstream/stealth_bench/run.py upstream/stealth_bench/v2/probe.py
+      - name: Render the results chart
+        run: uv run --python 3.12 --script scripts/generate_browserless_plot.py

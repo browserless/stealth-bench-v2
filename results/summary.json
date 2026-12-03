@@ -1,0 +1,160 @@
+{
+  "attempts": 200,
+  "confirmed_access": 189,
+  "unresolved": 0,
+  "confirmed_access_percent": 94.5,
+  "possible_access_percent": 94.5,
+  "classifications": {
+    "accessible": 189,
+    "login_wall": 2,
+    "bot_block": 9
+  },
+  "note": "Unresolved attempts have no score; bounds retain the full denominator.",
+  "replaced_with_recommended_setup": {
+    "setup": "browserless-recommended-windows",
+    "attempts": 25,
+    "rows": [
+      {
+        "task_id": "shs100-032",
+        "repetition": 1,
+        "original_classification": "bot_block"
+      },
+      {
+        "task_id": "shs100-100",
+        "repetition": 1,
+        "original_classification": "bot_block"
+      },
+      {
+        "task_id": "shs100-030",
+        "repetition": 1,
+        "original_classification": "uncertain"
+      },
+      {
+        "task_id": "shs100-015",
+        "repetition": 1,
+        "original_classification": "bot_block"
+      },
+      {
+        "task_id": "shs100-061",
+        "repetition": 1,
+        "original_classification": "bot_block"
+      },
+      {
+        "task_id": "shs100-022",
+        "repetition": 1,
+        "original_classification": "bot_block"
+      },
+      {
+        "task_id": "shs100-037",
+        "repetition": 1,
+        "original_classification": "bot_block"
+      },
+      {
+        "task_id": "shs100-035",
+        "repetition": 1,
+        "original_classification": "bot_block"
+      },
+      {
+        "task_id": "shs100-068",
+        "repetition": 1,
+        "original_classification": "bot_block"
+      },
+      {
+        "task_id": "shs100-034",
+        "repetition": 1,
+        "original_classification": "bot_block"
+      },
+      {
+        "task_id": "shs100-080",
+        "repetition": 1,
+        "original_classification": "bot_block"
+      },
+      {
+        "task_id": "shs100-046",
+        "repetition": 1,
+        "original_classification": "bot_block"
+      },
+      {
+        "task_id": "shs100-073",
+        "repetition": 2,
+        "original_classification": "judge_or_capture_error"
+      },
+      {
+        "task_id": "shs100-015",
+        "repetition": 2,
+        "original_classification": "bot_block"
+      },
+      {
+        "task_id": "shs100-061",
+        "repetition": 2,
+        "original_classification": "bot_block"
+      },
+      {
+        "task_id": "shs100-032",
+        "repetition": 2,
+        "original_classification": "bot_block"
+      },
+      {
+        "task_id": "shs100-022",
+        "repetition": 2,
+        "original_classification": "site_error"
+      },
+      {
+        "task_id": "shs100-037",
+        "repetition": 2,
+        "original_classification": "bot_block"
+      },
+      {
+        "task_id": "shs100-070",
+        "repetition": 2,
+        "original_classification": "bot_block"
+      },
+      {
+        "task_id": "shs100-046",
+        "repetition": 2,
+        "original_classification": "bot_block"
+      },
+      {
+        "task_id": "shs100-053",
+        "repetition": 2,
+        "original_classification": "bot_block"
+      },
+      {
+        "task_id": "shs100-041",
+        "repetition": 2,
+        "original_classification": "bot_block"
+      },
+      {
+        "task_id": "shs100-057",
+        "repetition": 2,
+        "original_classification": "bot_block"
+      },
+      {
+        "task_id": "shs100-059",
+        "repetition": 2,
+        "original_classification": "bot_block"
+      },
+      {
+        "task_id": "shs100-065",
+        "repetition": 2,
+        "original_classification": "bot_block"
+      }
+    ]
+  },
+  "original_summary": {
+    "attempts": 200,
+    "confirmed_access": 164,
+    "unresolved": 2,
+    "confirmed_access_percent": 82.0,
+    "possible_access_percent": 83.0,
+    "classifications": {
+      "accessible": 164,
+      "bot_block": 31,
+      "uncertain": 1,
+      "login_wall": 2,
+      "judge_or_capture_error": 1,
+      "site_error": 1
+    },
+    "note": "Unresolved attempts have no score; bounds retain the full denominator."
+  }
+}

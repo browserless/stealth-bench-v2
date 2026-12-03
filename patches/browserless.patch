@@ -1,0 +1,85 @@
+diff --git a/stealth_bench/run.py b/stealth_bench/run.py
+index b54ee24..0425d44 100644
+--- a/stealth_bench/run.py
++++ b/stealth_bench/run.py
+@@ -40,15 +40,18 @@ BROWSERS = {
+     "anchor": {"browser": "anchor"},
+     "hyperbrowser": {"browser": "hyperbrowser"},
+     "steel": {"browser": "steel"},
+-    "browserless": {"browser": "browserless", "solve_captchas": True},
++    # Browserless recommended setup: a consistent Windows identity instead of the default Linux one.
++    "browserless": {"browser": "browserless", "solve_captchas": True, "emulation_os": "windows"},
+ }
+ PROVIDER_KEYS = {
+     "local": [], "cloud": ["BROWSER_USE_API_KEY"],
+     "browserbase": ["BROWSERBASE_API_KEY", "BROWSERBASE_PROJECT_ID"],
+     "kernel": ["ONKERNEL_API_KEY"], "anchor": ["ANCHORBROWSER_API_KEY"],
+     "hyperbrowser": ["HYPERBROWSER_API_KEY"], "steel": ["STEEL_API_KEY"],
+-    "browserless": ["BROWSERLESS_API_KEY"],
++    "browserless": ["BROWSERLESS_API_KEY", "BROWSERLESS_WS_ENDPOINT"],
+ }
++# Forwarded to the probe when set, but not required.
++OPTIONAL_KEYS = {"BROWSERBASE_PROJECT_ID", "BROWSERLESS_WS_ENDPOINT"}
+ 
+ 
+ def load_tasks() -> list[dict]:
+@@ -92,7 +95,7 @@ async def run(args: argparse.Namespace) -> None:
+     if options.get("proxy") == "browser-use":
+         keys.append("BROWSER_USE_API_KEY")
+     for key in keys:
+-        if key != "BROWSERBASE_PROJECT_ID" and not os.environ.get(key):
++        if key not in OPTIONAL_KEYS and not os.environ.get(key):
+             raise SystemExit(f"{key} is required")
+     tasks = load_tasks()
+     if args.task_ids:
+diff --git a/stealth_bench/v2/probe.py b/stealth_bench/v2/probe.py
+index 8e196ea..b17e7e2 100755
+--- a/stealth_bench/v2/probe.py
++++ b/stealth_bench/v2/probe.py
+@@ -133,13 +133,20 @@ def provider_spec(mode: str, options: dict) -> tuple[str, dict, dict]:
+ def acquire_provider(mode: str, options: dict) -> tuple[str, dict, tuple | None]:
+     if mode == "browserless":
+         token = os.environ["BROWSERLESS_API_KEY"]
+-        return (
+-            f"wss://production-sfo.browserless.io/stealth?token={token}&proxy=residential"
+-            "&proxyCountry=us&solveCaptchas=true&timeout=300000",
+-            {"route": "stealth", "proxy": "residential", "proxy_country": "us",
+-             "solve_captchas": True, "session_timeout_ms": 300000},
+-            None,
+-        )
++        # Same base-endpoint override as the browserless/browser-benchmark harness; defaults to SFO as upstream.
++        base = (os.environ.get("BROWSERLESS_WS_ENDPOINT") or "wss://production-sfo.browserless.io").strip().rstrip("/")
++        if not base.startswith("wss://"):
++            raise ValueError("BROWSERLESS_WS_ENDPOINT must use wss://")
++        url = (f"{base}/stealth?token={token}&proxy=residential"
++               "&proxyCountry=us&solveCaptchas=true&timeout=300000")
++        configuration = {"route": "stealth", "endpoint": base, "proxy": "residential", "proxy_country": "us",
++                         "solve_captchas": True, "session_timeout_ms": 300000}
++        # Browserless's recommended fix when a site flags the default Linux identity: a consistent
++        # Windows or macOS fingerprint (User-Agent, client hints, platform, GPU, fonts) on the stealth route.
++        if options.get("emulation_os"):
++            url += "&emulationOs=" + options["emulation_os"]
++            configuration["emulation_os"] = options["emulation_os"]
++        return url, configuration, None
+     url, headers, payload = provider_spec(mode, options)
+     data = provider_request("POST", url, headers, payload)
+     if mode == "browserbase":
+@@ -220,7 +227,8 @@ async def probe(task: dict, options: dict, workspace: Path) -> dict:
+     from playwright.async_api import async_playwright
+ 
+     allowed = {
+-        "browser", "observation_seconds", "proxy_country_code", "solve_captchas", "headless", "proxy", "verified"
++        "browser", "observation_seconds", "proxy_country_code", "solve_captchas", "headless", "proxy", "verified",
++        "emulation_os",
+     }
+     unknown = set(options) - allowed
+     if unknown:
+@@ -230,6 +238,8 @@ async def probe(task: dict, options: dict, workspace: Path) -> dict:
+         raise ValueError("unsupported browser")
+     if "verified" in options and (mode != "browserbase" or not isinstance(options["verified"], bool)):
+         raise ValueError("verified is a Browserbase boolean option")
++    if "emulation_os" in options and (mode != "browserless" or options["emulation_os"] not in {"windows", "macos"}):
++        raise ValueError("emulation_os is a Browserless option: windows or macos")
+     if mode != "local" and ("headless" in options or "proxy" in options):
+         raise ValueError("headless and proxy options are only supported for the local browser")
+     duration = int(options.get("observation_seconds", 45))
