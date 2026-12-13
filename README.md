@@ -85,6 +85,14 @@ with `emulationOs=windows` and kept the reruns that reached content
 `uv run --python 3.12 --script scripts/generate_browserless_plot.py` (set `GEIST_FONT_DIR` to a folder of static
 Geist TTFs for brand type).
 
+## Related benchmarks
+
+Part of the Browserless benchmarks:
+
+- [browser-benchmark](https://github.com/browserless/browser-benchmark): the code and runs behind [cloudbrowserbenchmark.com](https://cloudbrowserbenchmark.com)
+- [benchmarks](https://github.com/browserless/benchmarks): provider performance benchmarks referenced in our blog posts
+- [stealth-browser-fingerprint-benchmark](https://github.com/browserless/stealth-browser-fingerprint-benchmark): the ScrapeOps fingerprint benchmark, rerun against Browserless
+
 ## License
 
 Everything in this repository is MIT licensed, see [LICENSE](LICENSE). It covers only Browserless's own files. The
